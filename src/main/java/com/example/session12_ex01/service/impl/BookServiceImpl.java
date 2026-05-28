@@ -60,6 +60,7 @@ public class BookServiceImpl implements IBookService {
     @Override
     public ResponseEntity<?> deleteBook(Long id) {
         Book book = findBookById(id);
+        bookRepository.delete(book);
         return new  ResponseEntity<>(book, HttpStatus.NO_CONTENT);
     }
 }
